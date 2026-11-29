@@ -929,6 +929,13 @@
       ]
     },
     {
+      "name": "NASASTD7009::RequirementsIdentificationRegister",
+      "kind": "element",
+      "consumers": [
+        "internal/check/passes/nasastd7009.go"
+      ]
+    },
+    {
       "name": "NASASTD7009::ResultsFactor",
       "kind": "element",
       "consumers": [
