@@ -104,6 +104,9 @@ units, err := fs.Glob(extensionslibrary.FS(), "libraries/*")
 `LICENSE` as they are at the required version; `go.sum` records its hash. A
 test holds the embedded files to `.meta.json`.
 
+The `v1.0.0` tag predates the Go package, so require a later release, or a
+commit: `go get github.com/Open-MBEE/OpenSysML-Extensions-Library@<commit>`.
+
 ### Per tool
 
 Every tool also needs the OMG standard library (`sysml.library`).
