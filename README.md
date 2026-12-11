@@ -89,6 +89,24 @@ from there; the tool itself never fetches. The `usage` entries of this library's
 `https://www.omg.org/spec/SysML/20250201/<Library>.kpar`) its units import,
 so a manager installs the standard library the same way.
 
+### As a Go module
+
+The repository is also a Go module, so a Go program bundles the project by
+version instead of copying the files:
+
+```go
+import extensionslibrary "github.com/Open-MBEE/OpenSysML-Extensions-Library"
+
+units, err := fs.Glob(extensionslibrary.FS(), "libraries/*")
+```
+
+`FS()` holds `libraries/`, `engine-contract.json`, the two manifests and
+`LICENSE` as they are at the required version; `go.sum` records its hash. A
+test holds the embedded files to `.meta.json`.
+
+The `v1.0.0` tag predates the Go package, so require a later release, or a
+commit: `go get github.com/Open-MBEE/OpenSysML-Extensions-Library@<commit>`.
+
 ### Per tool
 
 Every tool also needs the OMG standard library (`sysml.library`).

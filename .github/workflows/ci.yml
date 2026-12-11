@@ -65,6 +65,27 @@ jobs:
           name: opensysml-extensions-library-${{ github.sha }}
           path: opensysml-extensions-library.kpar
 
+  go-module:
+    name: Go module
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: stable
+
+      - name: Check formatting
+        run: test -z "$(gofmt -l .)"
+
+      - name: Vet and test the embedded project
+        run: |
+          go vet ./...
+          go test ./...
+
   opensysml-mirror:
     name: OpenSysML against these libraries (advisory)
     runs-on: ubuntu-latest
