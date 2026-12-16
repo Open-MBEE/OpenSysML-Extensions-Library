@@ -153,7 +153,7 @@ jobs:
         run: |
           cd "$GITHUB_WORKSPACE/opensysml"
           if [ ! -f scripts/sync-extension-libraries.sh ]; then
-            echo "OpenSysML does not yet vendor from this repository (no sync-extension-libraries.sh); skipping."
+            echo "OpenSysML has no sync-extension-libraries.sh to point at this checkout; skipping."
             exit 0
           fi
           scripts/sync-extension-libraries.sh --source "$EXTENSIONS_DIR"

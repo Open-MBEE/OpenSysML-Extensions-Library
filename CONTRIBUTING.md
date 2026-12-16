@@ -48,15 +48,15 @@ with a filter) expresses the same diagram.
 `engine-contract.json` records the qualified names OpenSysML binds to.
 Changing or removing a manifest entry is a breaking change: it needs
 `contract` bumped, a coordinated Open-MBEE/OpenSysML pull request that
-re-pins its vendored copy, and a MAJOR release. New engine bindings are added
-to the manifest by the OpenSysML-side pull request that introduces them —
-upstream there first.
+moves the version of this module it requires, and a MAJOR release. New engine
+bindings are added to the manifest by the OpenSysML-side pull request that
+introduces them — upstream there first.
 
 ## Review
 
 At least one maintainer approval. Changes OpenSysML's runtime depends on need
-a matching OpenSysML pull request that re-pins its vendored copy; edits to
-that vendored copy are not accepted in OpenSysML — they come here.
+a matching OpenSysML pull request that moves the version of this module it
+requires. OpenSysML holds no copy of the libraries, so every edit comes here.
 
 ## Releasing
 

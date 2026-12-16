@@ -4,7 +4,7 @@
 # (Java side). With --base REF, also diff against the manifest at REF and
 # classify breaking changes; a breaking change requires `contract` to be
 # bumped, which then means the next release must be a MAJOR version and an
-# OpenSysML PR must re-pin its vendored copy.
+# OpenSysML PR must move the version of this module it requires.
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -90,7 +90,7 @@ for line in breaking:
 if bumped:
     print("contract bumped "
           f"{base_contract} -> {head_contract}: the next release must be a MAJOR version "
-          "and an OpenSysML PR must re-pin its vendored copy.")
+          "and an OpenSysML PR must move the version of this module it requires.")
     sys.exit(0)
 print("error: breaking engine-contract changes require bumping `contract`",
       file=sys.stderr)
