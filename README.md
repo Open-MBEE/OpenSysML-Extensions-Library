@@ -125,10 +125,11 @@ Every tool also needs the OMG standard library (`sysml.library`).
 - **sysml-toolkit** —
   `sysmlv2 check --lib <sysml.library> libraries/*.sysml libraries/*.kerml model.sysml`,
   or pass the release `.kpar` (the CLI expands `.kpar` inputs).
-- **OpenSysML** — bundled: it vendors a pinned copy at
-  `internal/workspace/libs/stdlib/OpenSysML Libraries/`, pinned by
-  `scripts/extension-libraries-pin.sh` and refreshed by
-  `scripts/sync-extension-libraries.sh`. Edits land here first. A newer
+- **OpenSysML** — bundled: it requires this repository as a Go module (see
+  [As a Go module](#as-a-go-module)) and embeds the files of the required
+  version in its binaries, where they keep the names `OpenSysML Libraries/<file>`.
+  It holds no copy of them; `scripts/sync-extension-libraries.sh` there moves
+  the required version. Edits land here first. A newer
   revision than the bundled one is read as a project: name the release `.kpar`
   beside the model (`sysml -validate model.sysml opensysml-extensions-library-1.0.0.kpar`),
   or install the tag's tree or the `.kpar` under `lib/` beside the model's
@@ -165,8 +166,8 @@ the metadata and features it reads, the DocumentQueries elements its document
 and query plans compile, and the names the SysML v1 migrator writes into user
 models. OpenSysML binds by qualified name, so those names are an API: removing,
 renaming or changing an entry is a breaking change and needs `contract`
-bumped, a coordinated Open-MBEE/OpenSysML pull request that re-pins its
-vendored copy, and a MAJOR release. Additions are MINOR.
+bumped, a coordinated Open-MBEE/OpenSysML pull request that moves the version
+of this module it requires, and a MAJOR release. Additions are MINOR.
 
 `./scripts/check-engine-contract.sh` validates the manifest and resolves every
 entry against `libraries/` on the pinned pilot; in pull requests it also diffs
