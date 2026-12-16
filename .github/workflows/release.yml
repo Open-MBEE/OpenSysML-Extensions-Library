@@ -35,6 +35,9 @@ jobs:
       - name: Check the project manifests against the tree
         run: ./scripts/write-project-meta.py --check
 
+      - name: Check the QVTSView copy against its pinned qvts source
+        run: ./scripts/check-qvts-view.sh
+
       - name: Verify the pilot pin
         run: ./scripts/verify-pilot-pin.sh
 

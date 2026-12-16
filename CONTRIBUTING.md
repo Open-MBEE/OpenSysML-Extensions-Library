@@ -71,3 +71,12 @@ requires. OpenSysML holds no copy of the libraries, so every edit comes here.
 
 Edit `scripts/pilot-pin.sh` (`PILOT_TAG` and `PILOT_COMMIT` together) and
 re-run `./scripts/verify-pilot-pin.sh` and `./scripts/validate-libraries.sh`.
+
+## Re-copying QVTSView
+
+`libraries/QVTSView.sysml` is `sysml/QVTSView.sysml` of Open-MBEE/qvts at the
+release `scripts/qvts-pin.sh` pins, plus the NON-NORMATIVE statement. Never
+edit it here: change it in qvts. When the weekly `QVTS drift` workflow fails,
+copy the file from the qvts release that carries the change, keep the
+NON-NORMATIVE statement, set `QVTS_TAG`, `QVTS_COMMIT` and `QVTS_BLOB`
+together and re-run `./scripts/check-qvts-view.sh --upstream`.
