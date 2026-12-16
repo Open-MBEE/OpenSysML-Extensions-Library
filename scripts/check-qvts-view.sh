@@ -25,19 +25,17 @@ case "${1:-}" in
 esac
 
 copy="$repo_root/libraries/QVTSView.sysml"
-note_1=$'\t * NON-NORMATIVE QVTS view vocabulary for SysML v2; not part of the OMG'
-note_2=$'\t * SysML or KerML standard library.'
+# The statement opens the package doc: lines 3 and 4, after `doc /*`.
+note=$'\t * NON-NORMATIVE QVTS view vocabulary for SysML v2; not part of the OMG\n\t * SysML or KerML standard library.'
 
-for line in "$note_1" "$note_2"; do
-	count="$(grep -cxF -- "$line" "$copy" || true)"
-	if [[ "$count" -ne 1 ]]; then
-		echo "error: libraries/QVTSView.sysml has $count line(s) reading '${line#$'\t'}', expected exactly one" >&2
-		echo "       the NON-NORMATIVE statement is the only difference allowed from $QVTS_REPO $QVTS_PATH" >&2
-		exit 1
-	fi
-done
+if [[ "$(sed -n '3,4p' "$copy")" != "$note" ]]; then
+	echo "error: lines 3 and 4 of libraries/QVTSView.sysml are not the NON-NORMATIVE statement:" >&2
+	echo "$note" >&2
+	echo "       it opens the package doc and is the only difference allowed from $QVTS_REPO $QVTS_PATH" >&2
+	exit 1
+fi
 
-blob="$(grep -vxF -e "$note_1" -e "$note_2" "$copy" | git hash-object --stdin)"
+blob="$(sed '3,4d' "$copy" | git hash-object --stdin)"
 if [[ "$blob" != "$QVTS_BLOB" ]]; then
 	echo "error: libraries/QVTSView.sysml without the NON-NORMATIVE statement is blob $blob," >&2
 	echo "       but $QVTS_REPO $QVTS_PATH at $QVTS_TAG ($QVTS_COMMIT) is blob $QVTS_BLOB" >&2
