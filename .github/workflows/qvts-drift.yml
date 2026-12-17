@@ -1,0 +1,31 @@
+name: QVTS drift
+
+# Open-MBEE/qvts is private, so the default token cannot read it: the
+# QVTS_READ_TOKEN secret is a token with read access to that repository's
+# contents.
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qvts-view:
+    name: QVTSView against Open-MBEE/qvts
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Check the QVTSView copy against qvts
+        env:
+          GH_TOKEN: ${{ secrets.QVTS_READ_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::QVTS_READ_TOKEN is not set, so nothing compares libraries/QVTSView.sysml with later Open-MBEE/qvts changes"
+            exit 1
+          fi
+          ./scripts/check-qvts-view.sh --upstream
